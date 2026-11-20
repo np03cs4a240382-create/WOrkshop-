@@ -4,14 +4,13 @@ namespace App\Http\Controllers;
 
 use App\Models\Course;
 use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
 
 class CourseController extends Controller
 {
     public function index()
     {
-        $courses = Course::all();
-
-        return view('course.index', compact('courses'));
+        return view('course.index', ['courses' => Course::all()]);
     }
 
     public function create()
@@ -21,49 +20,29 @@ class CourseController extends Controller
 
     public function store(Request $request)
     {
-        $validated = $request->validate([
-            'name' => 'required|string|max:255',
-            'description' => 'nullable|string',
-            'duration' => 'required|integer|min:1',
-            'fee' => 'required|numeric|min:0',
-            'difficulty' => 'required|in:Easy,Medium,Hard',
-            'is_active' => 'nullable|boolean',
-        ]);
+        $course = Course::create($request->validate($this->rules()));
 
-        $validated['is_active'] = $request->has('is_active');
-
-        Course::create($validated);
-
-        return redirect('/courses')
-            ->with('success', 'Course created successfully!');
+        return redirect()
+            ->route('courses.index')
+            ->with('success', "Course {$course->name} created successfully!");
     }
 
     public function show(Course $course)
     {
-        return view('course.show', compact('course'));
+        return view('course.show', ['course' => $course]);
     }
 
     public function edit(Course $course)
     {
-        return view('course.edit', compact('course'));
+        return view('course.edit', ['course' => $course]);
     }
 
     public function update(Request $request, Course $course)
     {
-        $validated = $request->validate([
-            'name' => 'required|string|max:255',
-            'description' => 'nullable|string',
-            'duration' => 'required|integer|min:1',
-            'fee' => 'required|numeric|min:0',
-            'difficulty' => 'required|in:Easy,Medium,Hard',
-            'is_active' => 'nullable|boolean',
-        ]);
+        $course->update($request->validate($this->rules()));
 
-        $validated['is_active'] = $request->has('is_active');
-
-        $course->update($validated);
-
-        return redirect('/courses')
+        return redirect()
+            ->route('courses.show', $course)
             ->with('success', 'Course updated successfully!');
     }
 
@@ -71,7 +50,20 @@ class CourseController extends Controller
     {
         $course->delete();
 
-        return redirect('/courses')
+        return redirect()
+            ->route('courses.index')
             ->with('success', 'Course deleted successfully!');
+    }
+
+    private function rules(): array
+    {
+        return [
+            'name' => 'required|string|max:255',
+            'description' => 'nullable|string',
+            'duration' => 'required|integer|min:1',
+            'fee' => 'required|numeric|min:0',
+            'difficulty' => ['required', Rule::in(['Easy', 'Medium', 'Hard'])],
+            'is_active' => 'boolean',
+        ];
     }
 }

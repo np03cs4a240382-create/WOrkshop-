@@ -17,5 +17,7 @@ Route::middleware('guest')->group(function () {
 
 Route::middleware('auth')->group(function () {
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
+    Route::get('/tasks/search', [TaskController::class, 'search'])->name('tasks.search');
+    Route::get('/tasks/data', [TaskController::class, 'data'])->name('tasks.data');
     Route::resource('tasks', TaskController::class);
 });

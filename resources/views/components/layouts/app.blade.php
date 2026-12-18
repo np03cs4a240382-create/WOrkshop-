@@ -10,14 +10,14 @@
 
     <title>{{ $title }} | Training Institute</title>
 
-    <link rel="stylesheet" href="{{ asset('css/app.css') }}">
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 
-<body>
+<body class="flex min-h-screen flex-col bg-gray-50 font-sans text-gray-900 antialiased">
 
     <x-navbar />
 
-    <main class="container">
+    <main class="mx-auto w-full max-w-7xl flex-1 px-4 py-6 sm:px-6 lg:px-8">
 
         <x-alert />
 

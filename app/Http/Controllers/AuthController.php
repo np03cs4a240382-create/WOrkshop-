@@ -22,7 +22,10 @@ class AuthController extends Controller
             'password' => ['required', 'string', 'min:8', 'confirmed'],
         ]);
 
-        $user = User::create($validated);
+        $user = User::create([
+            ...$validated,
+            'role' => 'user',
+        ]);
 
         Auth::login($user);
         $request->session()->regenerate();
@@ -30,13 +33,17 @@ class AuthController extends Controller
         return redirect()->route('tasks.index');
     }
 
-
     public function showLogin()
     {
         return view('auth.login');
     }
 
     public function authenticate(Request $request): RedirectResponse
+    {
+        return $this->login($request);
+    }
+
+    public function login(Request $request): RedirectResponse
     {
         $credentials = $request->validate([
             'email' => ['required', 'email'],

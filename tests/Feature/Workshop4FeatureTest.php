@@ -180,10 +180,10 @@ class Workshop4FeatureTest extends TestCase
             'date_of_birth' => '2000-01-01',
         ]);
 
-        $response = $this->actingAs(User::factory()->create())->get(route('students.index'));
+        $response = $this->actingAs(User::factory()->create())
+            ->getJson(route('students.data'));
 
-        $response->assertOk();
-        $response->assertSee($student->name);
+        $response->assertOk()->assertJsonFragment(['name' => $student->name]);
     }
 
     public function test_students_can_be_created_without_a_phone_number(): void

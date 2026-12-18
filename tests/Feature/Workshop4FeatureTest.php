@@ -186,6 +186,23 @@ class Workshop4FeatureTest extends TestCase
         $response->assertSee($student->name);
     }
 
+    public function test_students_can_be_created_without_a_phone_number(): void
+    {
+        $response = $this->actingAs(User::factory()->create())
+            ->post(route('students.store'), [
+                'name' => 'Student Without Phone',
+                'email' => 'no-phone@example.com',
+                'address' => 'Training Institute',
+                'date_of_birth' => '2000-01-01',
+            ]);
+
+        $response->assertRedirect(route('students.index'));
+        $this->assertDatabaseHas('students', [
+            'email' => 'no-phone@example.com',
+            'phone' => null,
+        ]);
+    }
+
     public function test_course_creation_uses_authenticated_owner_and_foreign_course_operations_are_forbidden(): void
     {
         $owner = User::factory()->create();

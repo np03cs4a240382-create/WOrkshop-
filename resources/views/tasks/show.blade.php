@@ -4,43 +4,47 @@
         title="Task Details"
         description="View information about this task">
         <a href="{{ route('tasks.edit', $task) }}"
-            class="btn btn-primary">
+            class="inline-flex rounded-md bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-blue-700">
             Edit Task
         </a>
     </x-page-header>
 
-    <div class="card">
+    <div class="rounded-lg border border-gray-200 bg-white p-5 shadow-sm sm:p-6 md:p-8">
 
-        <h2>{{ $task->title }}</h2>
+        <h2 class="mb-6 text-xl font-bold text-gray-900">{{ $task->title }}</h2>
 
-        <div class="detail-label">Description</div>
+        <div class="grid grid-cols-1 gap-5 md:grid-cols-2">
+        <div>
+        <div class="mb-1 text-sm text-gray-500">Description</div>
 
-        <div class="detail-value">
+        <div class="mb-5 text-base font-medium text-gray-900">
             {{ $task->description ?? 'No description provided.' }}
         </div>
 
-        <div class="detail-label">Status</div>
+        <div class="mb-1 text-sm text-gray-500">Status</div>
 
-        <div class="detail-value">
-            <span class="badge badge-{{ $task->status }}">
+        <div class="mb-5">
+            <span class="inline-block rounded-full bg-blue-100 px-2 py-1 text-xs font-semibold text-blue-700">
                 {{ ucfirst(str_replace('_', ' ', $task->status)) }}
             </span>
         </div>
 
-        <div class="detail-label">Due Date</div>
+        <div class="mb-1 text-sm text-gray-500">Due Date</div>
 
-        <div class="detail-value">
+        <div class="mb-5 text-base font-medium text-gray-900">
             {{ $task->due_date?->format('M d, Y') ?? 'Not set' }}
         </div>
 
-        <div class="detail-label">Created At</div>
+        <div class="mb-1 text-sm text-gray-500">Created At</div>
 
-        <div class="detail-value">
+        <div class="mb-5 text-base font-medium text-gray-900">
             {{ $task->created_at->format('M d, Y H:i') }}
         </div>
 
+        </div>
+        </div>
         <a href="{{ route('tasks.index') }}"
-            class="btn btn-secondary">
+            class="inline-flex rounded-md bg-gray-200 px-4 py-2.5 text-sm font-semibold text-gray-800 hover:bg-gray-300">
             Back to Tasks
         </a>
 

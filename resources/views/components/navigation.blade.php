@@ -1,31 +1,27 @@
-<aside class="sidebar">
-    <div class="logo">
-        Task Manager
-    </div>
-    <nav>
+<header class="bg-gray-900 text-white">
+    <div class="mx-auto flex w-full max-w-7xl flex-col gap-3 px-4 py-4 md:flex-row md:items-center md:justify-between md:px-6">
+        <a href="{{ route('tasks.index') }}" class="text-lg font-bold">Task Manager</a>
+        <nav class="flex flex-col gap-2 md:flex-row md:items-center">
         @auth
         <a href="{{ route('tasks.index') }}"
-            class="nav-link {{ request()->routeIs('tasks.index') ? 'active' : '' }}">
+            class="rounded-md px-3 py-2 text-sm font-medium hover:bg-gray-700 {{ request()->routeIs('tasks.index') ? 'bg-gray-700 text-white' : 'text-gray-200' }}">
             Tasks
         </a>
 
         <a href="{{ route('tasks.create') }}"
-            class="nav-link {{ request()->routeIs('tasks.create') ? 'active' : '' }}">
+            class="rounded-md px-3 py-2 text-sm font-medium hover:bg-gray-700 {{ request()->routeIs('tasks.create') ? 'bg-gray-700 text-white' : 'text-gray-200' }}">
             Create Task
         </a>
-
-        <div class="nav-link">Logged In As: {{ auth()->user()->name }}</div>
-
         <form action="{{ route('logout') }}" method="POST">
             @csrf
-            <x-button type="submit" variant="outline">Log out</x-button>
+            <button type="submit" class="w-full cursor-pointer rounded-md px-3 py-2 text-sm font-medium text-gray-200 hover:bg-gray-700 md:w-auto">Log out</button>
         </form>
         @endauth
 
         @guest
-        <a href="{{ route('login') }}" class="nav-link">Log in</a>
-        <a href="{{ route('register') }}" class="nav-link">Register</a>
+        <a href="{{ route('login') }}" class="rounded-md px-3 py-2 text-sm font-medium text-gray-200 hover:bg-gray-700">Log in</a>
+        <a href="{{ route('register') }}" class="rounded-md px-3 py-2 text-sm font-medium text-gray-200 hover:bg-gray-700">Register</a>
         @endguest
-    </nav>
-
-</aside>
+        </nav>
+    </div>
+</header>

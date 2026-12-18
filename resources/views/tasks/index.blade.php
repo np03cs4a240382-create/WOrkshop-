@@ -4,7 +4,7 @@
         title="All Tasks"
         description="Manage and track your tasks">
         <a href="{{ route('tasks.create') }}"
-            class="btn btn-primary">
+            class="inline-flex cursor-pointer items-center justify-center rounded-md bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-blue-700">
             + Create Task
         </a>
     </x-page-header>
@@ -15,24 +15,24 @@
     </x-alert>
     @endif
 
-    <div class="form-group">
-        <label for="task-search" class="form-label">Search Tasks</label>
-        <input type="search" id="task-search" class="form-control"
+    <div class="mb-5">
+        <label for="task-search" class="mb-2 block text-sm font-medium text-gray-700">Search Tasks</label>
+        <input type="search" id="task-search" class="block w-full rounded-md border border-gray-300 bg-white px-3 py-2.5 text-sm shadow-sm focus:border-blue-500 focus:ring-2 focus:ring-blue-500/30"
             placeholder="Search by task title...">
     </div>
 
-    <div class="card">
+    <div class="mb-5 rounded-lg border border-gray-200 bg-white shadow-sm">
 
-        <div class="table-wrapper">
+        <div class="overflow-x-auto">
 
-            <table>
+            <table class="w-full min-w-[600px] text-sm">
 
-                <thead>
+                <thead class="bg-gray-50 text-gray-600">
                     <tr>
-                        <th>Task</th>
-                        <th>Status</th>
-                        <th>Due Date</th>
-                        <th>Actions</th>
+                        <th class="border-b border-gray-200 px-4 py-3 text-left font-semibold">Task</th>
+                        <th class="border-b border-gray-200 px-4 py-3 text-left font-semibold">Status</th>
+                        <th class="border-b border-gray-200 px-4 py-3 text-left font-semibold">Due Date</th>
+                        <th class="border-b border-gray-200 px-4 py-3 text-left font-semibold">Actions</th>
                     </tr>
                 </thead>
 
@@ -43,12 +43,12 @@
         </div>
 
     </div>
-    <div id="task-pagination" class="actions">
-        <button type="button" id="task-previous" class="btn btn-secondary" disabled>
+    <div id="task-pagination" class="flex flex-wrap items-center gap-3">
+        <button type="button" id="task-previous" class="cursor-pointer rounded-md bg-gray-200 px-4 py-2 text-sm font-semibold text-gray-800 disabled:cursor-not-allowed disabled:opacity-50" disabled>
             Previous
         </button>
-        <span id="task-page" class="detail-value" style="margin: 0;">Page 1</span>
-        <button type="button" id="task-next" class="btn btn-secondary" disabled>
+        <span id="task-page" class="text-sm text-gray-600">Page 1</span>
+        <button type="button" id="task-next" class="cursor-pointer rounded-md bg-gray-200 px-4 py-2 text-sm font-semibold text-gray-800 disabled:cursor-not-allowed disabled:opacity-50" disabled>
             Next
         </button>
     </div>
@@ -74,23 +74,23 @@
             const tableBody = document.querySelector('#task-results');
 
             if (data.tasks.length === 0) {
-                tableBody.innerHTML = '<tr><td colspan="4"><div class="empty-state"><h3>No tasks found</h3></div></td></tr>';
+                tableBody.innerHTML = '<tr><td colspan="4" class="px-4 py-10 text-center text-gray-500">No tasks found.</td></tr>';
                 return;
             }
 
             tableBody.innerHTML = data.tasks.map(task => `
                 <tr>
-                    <td><strong>${escapeHtml(task.title)}</strong></td>
-                    <td><span class="badge badge-${escapeHtml(task.status)}">${escapeHtml(statusLabel(task.status))}</span></td>
-                    <td>${task.due_date ? escapeHtml(task.due_date) : 'Not set'}</td>
-                    <td>
-                        <div class="actions">
-                            <a href="/tasks/${task.id}" class="btn btn-outline">View</a>
-                            <a href="/tasks/${task.id}/edit" class="btn btn-secondary">Edit</a>
+                    <td class="border-b border-gray-100 px-4 py-3 whitespace-nowrap"><strong>${escapeHtml(task.title)}</strong></td>
+                    <td class="border-b border-gray-100 px-4 py-3"><span class="inline-block rounded-full bg-blue-100 px-2 py-1 text-xs font-semibold text-blue-700">${escapeHtml(statusLabel(task.status))}</span></td>
+                    <td class="border-b border-gray-100 px-4 py-3 whitespace-nowrap">${task.due_date ? escapeHtml(task.due_date) : 'Not set'}</td>
+                    <td class="border-b border-gray-100 px-4 py-3">
+                        <div class="flex flex-wrap gap-2">
+                            <a href="/tasks/${task.id}" class="inline-flex rounded-md border border-gray-300 bg-white px-3 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50">View</a>
+                            <a href="/tasks/${task.id}/edit" class="inline-flex rounded-md bg-gray-200 px-3 py-2 text-sm font-medium text-gray-800 hover:bg-gray-300">Edit</a>
                             <form action="/tasks/${task.id}" method="POST" onsubmit="return confirm('Delete this task?')">
                                 <input type="hidden" name="_token" value="{{ csrf_token() }}">
                                 <input type="hidden" name="_method" value="DELETE">
-                                <button type="submit" class="btn btn-danger">Delete</button>
+                                <button type="submit" class="cursor-pointer rounded-md bg-red-100 px-3 py-2 text-sm font-medium text-red-700 hover:bg-red-200">Delete</button>
                             </form>
                         </div>
                     </td>
@@ -133,7 +133,7 @@
                     return;
                 }
                 document.querySelector('#task-results').innerHTML =
-                    '<tr><td colspan="4"><div class="empty-state"><h3>Unable to load tasks</h3><p>Please try again.</p></div></td></tr>';
+                    '<tr><td colspan="4" class="px-4 py-10 text-center text-red-600">Unable to load tasks. Please try again.</td></tr>';
             }
         }
 

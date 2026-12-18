@@ -15,12 +15,60 @@ class TaskController extends Controller
      */
     public function index(Request $request)
     {
+        return view('tasks.index');
+    }
+
+    public function search(Request $request)
+    {
+        $search = trim((string) $request->query('search', ''));
         $user = $request->user();
 
-        $tasks = $user->is_admin() ? Task::latest()->get() :
-            $user->tasks()->latest()->get();
+        $query = $user->is_admin()
+            ? Task::query()
+            : $user->tasks();
 
-        return view("tasks.index", compact('tasks'));
+        if ($search !== '') {
+            $query->where('title', 'like', '%'.$search.'%');
+        }
+
+        return response()->json(
+            $query->latest()->get([
+                'id',
+                'title',
+                'description',
+                'status',
+                'due_date',
+            ])
+        );
+    }
+
+    public function data(Request $request)
+    {
+        $search = trim((string) $request->query('search', ''));
+        $page = max(1, (int) $request->query('page', 1));
+        $pageSize = 10;
+        $user = $request->user();
+
+        $query = $user->is_admin()
+            ? Task::query()
+            : $user->tasks();
+
+        if ($search !== '') {
+            $query->where('title', 'like', '%'.$search.'%');
+        }
+
+        $total = (clone $query)->count();
+        $tasks = $query
+            ->latest()
+            ->skip(($page - 1) * $pageSize)
+            ->take($pageSize)
+            ->get(['id', 'title', 'description', 'status', 'due_date']);
+
+        return response()->json([
+            'tasks' => $tasks,
+            'current_page' => $page,
+            'last_page' => max(1, (int) ceil($total / $pageSize)),
+        ]);
     }
 
     /**
@@ -28,7 +76,7 @@ class TaskController extends Controller
      */
     public function create()
     {
-        return view("tasks.create");
+        return view('tasks.create');
     }
 
     /**
@@ -50,8 +98,9 @@ class TaskController extends Controller
      */
     public function show(Task $task)
     {
-        Gate::authorize("manage-tasks", $task);
-        return view('tasks.show', compact("task"));
+        Gate::authorize('manage-tasks', $task);
+
+        return view('tasks.show', compact('task'));
     }
 
     /**
@@ -59,7 +108,8 @@ class TaskController extends Controller
      */
     public function edit(Task $task)
     {
-        Gate::authorize("manage-tasks", $task);
+        Gate::authorize('manage-tasks', $task);
+
         return view('tasks.edit', compact('task'));
     }
 
@@ -68,7 +118,7 @@ class TaskController extends Controller
      */
     public function update(UpdateTaskRequest $request, Task $task)
     {
-        Gate::authorize("manage-tasks", $task);
+        Gate::authorize('manage-tasks', $task);
         $validated = $request->validated();
 
         $task->update($validated);
@@ -83,11 +133,11 @@ class TaskController extends Controller
      */
     public function destroy(Task $task)
     {
-        Gate::authorize("manage-tasks", $task);
+        Gate::authorize('manage-tasks', $task);
         $task->delete();
 
         return redirect()
             ->route('tasks.index')
-            ->with("success", "Task deleted successfully.");
+            ->with('success', 'Task deleted successfully.');
     }
 }

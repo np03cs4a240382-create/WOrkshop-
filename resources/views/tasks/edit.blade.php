@@ -4,7 +4,7 @@
         title="Edit Task"
         description="Update the details of your task" />
 
-    <div class="card">
+    <div class="mx-auto w-full max-w-2xl rounded-lg border border-gray-200 bg-white p-5 shadow-sm sm:p-6 md:p-8">
 
         <form action="{{ route('tasks.update', $task) }}"
             method="POST">
@@ -17,24 +17,24 @@
                 name="title"
                 :value="$task->title" />
 
-            <div class="form-group">
+            <div class="mb-5">
 
-                <label class="form-label">Description</label>
+                <label class="mb-2 block text-sm font-medium text-gray-700">Description</label>
 
                 <textarea name="description"
-                    class="form-control">{{ old('description', $task->description) }}</textarea>
+                    class="block w-full rounded-md border border-gray-300 bg-white px-3 py-2.5 text-sm shadow-sm focus:border-blue-500 focus:ring-2 focus:ring-blue-500/30">{{ old('description', $task->description) }}</textarea>
 
                 @error('description')
-                <div class="error">{{ $message }}</div>
+                <div class="mt-1.5 text-sm text-red-600">{{ $message }}</div>
                 @enderror
 
             </div>
 
-            <div class="form-group">
+            <div class="mb-5">
 
-                <label class="form-label">Status</label>
+                <label class="mb-2 block text-sm font-medium text-gray-700">Status</label>
 
-                <select name="status" class="form-control">
+                <select name="status" class="block w-full rounded-md border border-gray-300 bg-white px-3 py-2.5 text-sm shadow-sm focus:border-blue-500 focus:ring-2 focus:ring-blue-500/30">
 
                     @foreach([
                     'pending' => 'Pending',
@@ -52,7 +52,7 @@
                 </select>
 
                 @error('status')
-                <div class="error">{{ $message }}</div>
+                <div class="mt-1.5 text-sm text-red-600">{{ $message }}</div>
                 @enderror
 
             </div>
@@ -68,7 +68,7 @@
             </x-button>
 
             <a href="{{ route('tasks.index') }}"
-                class="btn btn-secondary">
+                class="ml-2 inline-flex rounded-md bg-gray-200 px-4 py-2.5 text-sm font-semibold text-gray-800 hover:bg-gray-300">
                 Cancel
             </a>
 

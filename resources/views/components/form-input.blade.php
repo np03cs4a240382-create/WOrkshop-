@@ -1,8 +1,8 @@
 @props(['name', 'label', 'type' => 'text', 'value' => ''])
 
-<div class="space-y-1">
+<div>
 
-    <label for="{{ $name }}" class="block text-sm font-medium text-gray-700">{{ $label }}</label>
+    <label for="{{ $name }}">{{ $label }}</label>
 
     <input
         type="{{ $type }}"
@@ -13,7 +13,7 @@
     >
 
     @error($name)
-        <p class="text-sm text-red-600">{{ $message }}</p>
+        <p>{{ $message }}</p>
     @enderror
 
 </div>

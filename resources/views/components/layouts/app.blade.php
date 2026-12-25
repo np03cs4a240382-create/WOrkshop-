@@ -10,14 +10,13 @@
 
     <title>{{ $title }} | Training Institute</title>
 
-    @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 
-<body class="flex min-h-screen flex-col bg-gray-50 font-sans text-gray-900 antialiased">
+<body>
 
     <x-navbar />
 
-    <main class="mx-auto w-full max-w-7xl flex-1 px-4 py-6 sm:px-6 lg:px-8">
+    <main>
 
         <x-alert />
 

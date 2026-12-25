@@ -1,9 +1,9 @@
 <x-layouts.app title="Courses">
     <h1>Courses</h1>
 
-    <a href="{{ route('courses.create') }}" class="btn">Create Course</a>
+    <a href="{{ route('courses.create') }}">Create Course</a>
 
-    <div class="form-group">
+    <div>
         <label for="course-search">Search Courses</label>
         <input
             type="search"
@@ -96,7 +96,6 @@
             const form = document.createElement('form');
             form.action = `/courses/${encodeURIComponent(course.id)}`;
             form.method = 'POST';
-            form.className = 'inline-form';
             form.addEventListener('submit', event => {
                 if (!window.confirm('Are you sure you want to delete this record?')) {
                     event.preventDefault();
@@ -115,7 +114,6 @@
 
             const deleteButton = document.createElement('button');
             deleteButton.type = 'submit';
-            deleteButton.className = 'btn';
             deleteButton.textContent = 'Delete';
 
             form.append(csrfInput, methodInput, deleteButton);

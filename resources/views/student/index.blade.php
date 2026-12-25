@@ -2,9 +2,9 @@
     <div id="student-list" data-endpoint="{{ route('students.data') }}">
         <h1>Students</h1>
 
-        <a href="{{ route('students.create') }}" class="btn">Create Student</a>
+        <a href="{{ route('students.create') }}">Create Student</a>
 
-        <div class="form-group">
+        <div>
             <label for="student-search">Search Students</label>
             <input
                 type="search"
@@ -86,7 +86,6 @@
             const form = document.createElement('form');
             form.action = `/students/${encodeURIComponent(student.id)}`;
             form.method = 'POST';
-            form.className = 'inline-form';
             form.addEventListener('submit', event => {
                 if (!window.confirm('Are you sure you want to delete this record?')) {
                     event.preventDefault();
@@ -105,7 +104,6 @@
 
             const deleteButton = document.createElement('button');
             deleteButton.type = 'submit';
-            deleteButton.className = 'btn';
             deleteButton.textContent = 'Delete';
 
             form.append(csrfInput, methodInput, deleteButton);

@@ -10,13 +10,11 @@
         @endguest
 
         @auth
-            <a href="{{ route('courses.index') }}"
-               class="{{ request()->routeIs('courses.*') ? 'active' : '' }}">
+            <a href="{{ route('courses.index') }}">
                 Courses
             </a>
 
-            <a href="{{ route('students.index') }}"
-               class="{{ request()->routeIs('students.*') ? 'active' : '' }}">
+            <a href="{{ route('students.index') }}">
                 Students
             </a>
 

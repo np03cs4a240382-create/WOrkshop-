@@ -4,13 +4,11 @@
     </a>
 
     <div>
-        <a href="{{ route('students.index') }}"
-           class="{{ request()->routeIs('students.*') ? 'active' : '' }}">
+        <a href="{{ route('students.index') }}">
             Students
         </a>
 
-        <a href="{{ route('courses.index') }}"
-           class="{{ request()->routeIs('courses.*') ? 'active' : '' }}">
+        <a href="{{ route('courses.index') }}">
             Courses
         </a>
     </div>

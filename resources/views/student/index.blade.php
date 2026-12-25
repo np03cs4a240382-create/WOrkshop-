@@ -2,7 +2,7 @@
 
     <h1>Students</h1>
 
-    <a href="{{ route('students.create') }}" class="btn">Create Student</a>
+    <a href="{{ route('students.create') }}">Create Student</a>
 
     <table>
         <thead>

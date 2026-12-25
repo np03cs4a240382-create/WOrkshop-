@@ -7,7 +7,7 @@
 
         @include('course._form')
 
-        <button type="submit" class="btn">Update Course</button>
+        <button type="submit">Update Course</button>
         <a href="{{ route('courses.show', $course) }}">Cancel</a>
     </form>
 </x-layouts.app>

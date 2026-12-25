@@ -1,7 +1,7 @@
 
 @props(['name', 'label', 'value' => ''])
 
-<div class="form-group">
+<div>
 
     <label for="{{ $name }}">{{ $label }}</label>
 
@@ -12,7 +12,7 @@
     >{{ old($name, $value) }}</textarea>
 
     @error($name)
-        <p class="error">{{ $message }}</p>
+        <p>{{ $message }}</p>
     @enderror
 
 </div>

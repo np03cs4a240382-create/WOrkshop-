@@ -1,5 +1,5 @@
 
-<footer class="footer">
+<footer>
 
     <p>
         &copy; {{ date('Y') }} Training Institute Management System

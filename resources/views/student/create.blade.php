@@ -7,7 +7,7 @@
 
         <x-students.form :student="new \App\Models\Student()" />
 
-        <button type="submit" class="btn">Create Student</button>
+        <button type="submit">Create Student</button>
         <a href="{{ route('students.index') }}">Cancel</a>
     </form>
 

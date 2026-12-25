@@ -8,7 +8,7 @@
 
         <x-students.form :student="$student" />
 
-        <button type="submit" class="btn">Update Student</button>
+        <button type="submit">Update Student</button>
         <a href="{{ route('students.show', $student) }}">Cancel</a>
     </form>
 
